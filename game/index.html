@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>霓虹夜市大奖赛 Neon Night Market GP</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0d0a18; }
+  #game { display: block; touch-action: none; }
+  .touch { position: fixed; z-index: 5; display: none; gap: 10px; }
+  .touch button {
+    width: 64px; height: 64px; border-radius: 50%;
+    border: 2px solid rgba(255,46,136,.75);
+    background: rgba(14,10,28,.55); color: #fff;
+    font-size: 24px; font-family: sans-serif; touch-action: none;
+    -webkit-user-select: none; user-select: none;
+  }
+  .touch button:active { background: rgba(255,46,136,.55); }
+  #touch-left { left: 14px; bottom: 210px; }
+  #touch-right { right: 14px; bottom: 132px; flex-direction: column; align-items: flex-end; }
+  @media (pointer: coarse) { .touch { display: flex; } }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="touch" id="touch-left">
+  <button data-touch="left" aria-label="左转">◀</button>
+  <button data-touch="right" aria-label="右转">▶</button>
+</div>
+<div class="touch" id="touch-right">
+  <button data-touch="item" aria-label="使用道具">🎁</button>
+  <button data-touch="drift" aria-label="漂移">💨</button>
+  <button data-touch="brake" aria-label="刹车">▼</button>
+  <button data-touch="gas" aria-label="油门">▲</button>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
